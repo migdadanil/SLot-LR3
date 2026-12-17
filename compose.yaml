@@ -22,6 +22,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
 
   gateway:
     build: ./gateway
@@ -31,8 +34,6 @@ services:
       CATALOG_URL: http://catalog:8000
     depends_on:
       catalog:
-        condition: service_healthy
-      db:
         condition: service_healthy
 
 volumes:
